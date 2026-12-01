@@ -1,15 +1,78 @@
-# Philip Ajik — Developer Portfolio
+# Developer Portfolio Template
 
-A modern, dark-themed, single-page developer portfolio built with React 19, Vite, Tailwind CSS 4, and Framer Motion.
+A production-ready, single-page developer portfolio built with React 19, Vite, Tailwind CSS 4, and Framer Motion. Designed for full-stack engineers to showcase their work, skills, and career direction.
+
+## Overview
+
+This portfolio template communicates the essentials within 30 seconds: who the developer is, what they build, their technical skills, featured projects, and what they're looking for next. Clean, dark-first aesthetic with code-inspired design touches.
+
+## Features
+
+- **Dark-first design** with code-inspired aesthetic — monospace labels, subtle grid/dot patterns, terminal-style prompt in hero
+- **Dark/Light mode toggle** with localStorage persistence and system preference detection
+- **Responsive layout** — mobile-first, breakpoints at 640px, 768px, 1024px, max content width 1100px
+- **Smooth animations** via Framer Motion — fade/slide on scroll, typing effect in hero, hover states
+- **Accessibility first** — semantic HTML, single `<h1>`, visible focus rings, alt text, ARIA labels, WCAG AA contrast, keyboard navigable
+- **Performance optimized** — lazy-loaded images, no layout shift, fonts with `display=swap`
+- **SEO & social sharing** — descriptive meta tags, Open Graph, Twitter cards, favicon
+- **Content-driven architecture** — all copy, links, skills, and projects live in `src/data/*.js` for easy updates without touching components
 
 ## Tech Stack
 
-- **React 19** with Vite
-- **Tailwind CSS 4** (via Vite plugin)
-- **Framer Motion** for animations
-- **Lucide React** for UI icons
-- **React Icons** (si, fa6) for brand icons
-- **pnpm** as package manager
+| Category | Technologies |
+|----------|--------------|
+| **Frontend** | React 19, Vite, JavaScript (ES6+), Tailwind CSS 4 |
+| **Animation** | Framer Motion |
+| **Icons** | Lucide React (UI), React Icons (brand icons: si, fa6) |
+| **Deployment** | Vercel (zero-config), Netlify, or any static host |
+| **Package Manager** | pnpm |
+
+## Project Structure
+
+```
+├── public/                      # Static assets
+│   ├── headshot image
+│   ├── favicon.svg
+│   ├── og-image.svg
+│   └── project previews
+├── src/
+│   ├── components/              # UI components
+│   │   ├── Nav.jsx              # Sticky nav, section anchors, mobile menu, theme toggle
+│   │   ├── Hero.jsx             # Headline, typing effect, headshot, social links
+│   │   ├── About.jsx            # Bio, motivation, stats cards
+│   │   ├── Skills.jsx           # Categorized skills with icons
+│   │   ├── Projects.jsx         # Project grid
+│   │   ├── ProjectCard.jsx      # Individual project card
+│   │   ├── Next.jsx             # Career direction section
+│   │   ├── Contact.jsx          # Email, socials, contact form
+│   │   ├── Footer.jsx
+│   │   ├── SectionLabel.jsx     # // comment-style section labels
+│   │   ├── Reveal.jsx           # Scroll-triggered animations
+│   │   └── ThemeToggle.jsx      # Dark/light mode switch
+│   ├── context/
+│   │   └── ThemeContext.jsx     # Theme state + persistence
+│   ├── data/                    # Content layer (edit without touching components)
+│   │   ├── profile.js           # Name, title, email, bio, headline
+│   │   ├── socials.js           # Social links with imported icon components
+│   │   ├── skills.js            # Skills organized by category
+│   │   └── projects.js          # Project details, links, stack, images
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css                # Tailwind, fonts, CSS variables, components
+├── index.html                   # Meta tags, OG, Twitter cards
+├── vite.config.js
+└── package.json
+```
+
+## Page Sections
+
+1. **Hero** — Name, animated typing headline, headshot, primary CTAs, social links
+2. **About** — Motivation, what you're skilled at, what you're looking for, stat cards
+3. **Skills** — Categorized (Frontend, Backend, Data & Visualization, DevOps & Tools) with icons
+4. **Projects** — Project cards with preview, problem statement, role, stack tags, Live/Code buttons
+5. **What's Next** — Career goals with icon cards, CTA to contact
+6. **Contact** — Email with copy button, social links, external links, contact form
+7. **Footer** — Copyright, built-with stack
 
 ## Getting Started
 
@@ -23,125 +86,27 @@ pnpm dev
 # Build for production
 pnpm build
 
-# Preview production build
+# Preview production build locally
 pnpm preview
 ```
 
-## Project Structure
+## Design Principles
 
-```
-philip-portfolio/
-├── public/
-│   ├── philip.jpg              # Headshot (TODO: add your photo)
-│   ├── favicon.svg             # Favicon
-│   ├── og-image.svg            # Open Graph image
-│   ├── sanivox-preview.svg     # SANIVOX project preview
-│   ├── movie-website-preview.svg
-│   ├── tote-bag-shop-preview.svg
-│   └── Philip_Ajik_Resume.pdf  # Resume (TODO: add your resume)
-├── src/
-│   ├── components/
-│   │   ├── Nav.jsx
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Skills.jsx
-│   │   ├── Projects.jsx
-│   │   ├── ProjectCard.jsx
-│   │   ├── Next.jsx
-│   │   ├── Contact.jsx
-│   │   ├── Footer.jsx
-│   │   ├── SectionLabel.jsx
-│   │   └── Reveal.jsx
-│   ├── data/
-│   │   ├── profile.js
-│   │   ├── socials.js
-│   │   ├── skills.js
-│   │   └── projects.js
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── index.html
-├── vite.config.js
-├── package.json
-└── README.md
-```
+- **Restrained code aesthetic** — professional, not gimmicky; no neon glow or heavy gradients
+- **Content first** — every element serves the narrative: who, what, skills, work, what's next
+- **Minimal dependencies** — no UI kits, no backend, no database
+- **Respect user preferences** — honors `prefers-reduced-motion`, `prefers-color-scheme`
 
-## Content Management
+## Customization Points
 
-All content lives in `src/data/*.js` files for easy editing without touching components:
+All user-facing content lives in `src/data/`:
+- `profile.js` — identity, bio, headline
+- `socials.js` — social links (icon components imported directly)
+- `skills.js` — skill definitions with category and icon mappings
+- `projects.js` — project data including stack, URLs, images, disclosures
 
-- **profile.js** — Name, title, email, bio, headline, motivation
-- **socials.js** — Social links (GitHub, LinkedIn, X, Telegram, Email)
-- **skills.js** — Technical skills organized by category
-- **projects.js** — Project details, links, stack, images
-
-## TODOs for Philip
-
-### Required Assets
-- [ ] **Headshot**: Add `philip.jpg` to `public/` (288×288px recommended, face-centered)
-- [ ] **Resume**: Add `Philip_Ajik_Resume.pdf` to `public/`
-
-### Project Details to Confirm
-- [ ] **Movie Website**: Confirm exact tech stack (currently listed as HTML, CSS, JavaScript)
-- [ ] **Movie Website**: Add GitHub repository URL (hide Code button if private)
-- [ ] **Tote Bag Shop**: Confirm features (product listing, cart, checkout flow)
-- [ ] **Tote Bag Shop**: Confirm tech stack
-- [ ] **Tote Bag Shop**: Add GitHub repository URL (hide Code button if private)
-
-### Profile Updates
-- [ ] **Email**: Update `philipajik@example.com` in `src/data/profile.js` and `src/data/socials.js`
-- [ ] **LinkedIn**: Verify/update LinkedIn URL in `src/data/socials.js`
-- [ ] **X/Twitter**: Verify/update X URL in `src/data/socials.js`
-- [ ] **Telegram**: Verify/update Telegram URL in `src/data/socials.js`
-
-### Optional Enhancements
-- [ ] Replace SVG project previews with actual screenshots (recommended: 800×450px)
-- [ ] Add Formspree form ID to Contact component for functional contact form
-- [ ] Customize color theme in `src/index.css` if desired
-
-## Deployment to Vercel
-
-1. **Push to GitHub**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/yourusername/philip-portfolio.git
-   git push -u origin main
-   ```
-
-2. **Import on Vercel**
-   - Go to [vercel.com](https://vercel.com) and sign in
-   - Click "Add New..." → "Project"
-   - Import your GitHub repository
-   - Vercel auto-detects Vite + React — no config needed
-   - Click "Deploy"
-
-3. **Custom Domain (Optional)**
-   - In Vercel project settings, go to "Domains"
-   - Add your custom domain (e.g., `philipajik.dev`)
-   - Follow DNS configuration instructions
-
-## Accessibility
-
-- Semantic HTML5 structure
-- Single `<h1>` on the page
-- Visible focus rings on all interactive elements
-- Alt text for all images
-- ARIA labels on icon-only links
-- Keyboard navigable
-- WCAG AA contrast ratios
-- Respects `prefers-reduced-motion`
-
-## Performance
-
-- Lazy-loaded below-the-fold images
-- No layout shift (explicit width/height on images)
-- Fonts with `display=swap`
-- Minimal dependencies
-- Target: Lighthouse 90+ in all categories
+Visual theme (colors, spacing, typography) defined as CSS variables in `src/index.css` under `@theme` with `[data-theme="light"]` overrides.
 
 ## License
 
-MIT — Feel free to use as a template for your own portfolio.
+MIT — free to use, adapt, and extend.
